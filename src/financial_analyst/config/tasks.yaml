@@ -1,0 +1,30 @@
+research_task:
+  description: >
+    1. Use technical_analyst_tool for {stock_symbol}.
+    2. Search for ONE major competitor and get their price.
+    3. Search for the top 3 news headlines from the last 48 hours for both.
+    DO NOT repeat searches once data is found.
+  expected_output: >
+    A data brief with price tables and news summaries for both companies.
+  agent: researcher
+
+risk_assessment_task:
+  description: >
+    Analyze the news and market data provided for {stock_symbol}. 
+    Specifically look for "Bearish" indicators: FTC probes, production delays, 
+    or declining volume.
+  expected_output: >
+    A bulleted list of the top 3 risks facing {stock_symbol} right now.
+  agent: risk_manager
+
+reporting_task:
+  description: >
+    Review all data. Write a report with:
+    1. Executive Summary.
+    2. Comparison Table ({stock_symbol} vs Competitor).
+    3. Risk Analysis.
+    4. Final Recommendation (Buy/Hold/Sell) AND a Sentiment Score from -1.0 to +1.0.
+  expected_output: >
+    A professional markdown report saved as 'final_analysis.md'.
+  output_file: final_analysis.md
+  agent: analyst
